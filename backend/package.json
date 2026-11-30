@@ -32,7 +32,7 @@
     "@types/bun": "1.4.5",
     "drizzle-kit": "^0.31.11",
     "openapi-typescript": "^7.13.0",
-    "orval": "8.48.0"
+    "orval": "8.49.0"
   },
   "peerDependencies": {
     "typescript": "^6.0.3"
@@ -47,7 +47,7 @@
     "@opentelemetry/sdk-node": "^0.301.1",
     "@opentelemetry/semantic-conventions": "^1.45.0",
     "bcrypt": "^6.0.0",
-    "cron-parser": "5.10.6",
+    "cron-parser": "5.10.7",
     "drizzle-orm": "^0.45.4",
     "fast-xml-parser": "5.12.1",
     "jose": "^6.2.18",

@@ -615,7 +615,7 @@ import type {
   WipLimitResolveOut
 } from './models';
 
-const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | undefined>)[]) => {
+const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
   const seen = new Set<string>();
   const layers: [string, string | readonly string[]][][] = [];
   for (const source of sources.reverse()) {
@@ -624,10 +624,10 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
       ? source.entries()
       : Symbol.iterator in source
         ? Array.from(source as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string])
-        : Object.entries<string | readonly string[] | undefined>(source);
+        : Object.entries<string | number | boolean | bigint | readonly string[] | undefined>(source);
     const layer: [string, string | readonly string[]][] = [];
     for (const [name, value] of entries) {
-      if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, value]);
+      if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, typeof value === 'object' ? value : String(value)]);
     }
     for (const [name] of layer) seen.add(name.toLowerCase());
     layers.push(layer);
@@ -9996,7 +9996,7 @@ export const exportModelRevisionExchange = async (modelId: string,
   const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: exportModelRevisionExchangeResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
+  const data: exportModelRevisionExchangeResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : body !== null && contentType && !contentType.includes('json') ? body : {}
   return { data, status: res.status, headers: res.headers } as exportModelRevisionExchangeResponse
 }
 
@@ -10077,7 +10077,7 @@ export const exportModelExchange = async (modelId: string,
   const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: exportModelExchangeResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
+  const data: exportModelExchangeResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : body !== null && contentType && !contentType.includes('json') ? body : {}
   return { data, status: res.status, headers: res.headers } as exportModelExchangeResponse
 }
 
@@ -10713,7 +10713,7 @@ export const exportModelXmi = async (modelId: string,
   const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: exportModelXmiResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
+  const data: exportModelXmiResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : body !== null && contentType && !contentType.includes('json') ? body : {}
   return { data, status: res.status, headers: res.headers } as exportModelXmiResponse
 }
 
@@ -10782,7 +10782,7 @@ export const exportModelRevisionXmi = async (modelId: string,
   const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: exportModelRevisionXmiResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
+  const data: exportModelRevisionXmiResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : body !== null && contentType && !contentType.includes('json') ? body : {}
   return { data, status: res.status, headers: res.headers } as exportModelRevisionXmiResponse
 }
 

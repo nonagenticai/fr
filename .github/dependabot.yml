@@ -14,6 +14,12 @@ updates:
       backend:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    ignore:
+      # orval writes the checked-in service clients (packages/service-clients/*/src/generated),
+      # so every orval bump is red until it also carries a regeneration commit — a Dependabot
+      # branch cannot produce one. Upgrade deliberately: bump orval, run
+      # `cd backend && bun run clients:generate`, commit both (see #32, orval 8.49.0).
+      - dependency-name: orval
   - package-ecosystem: npm
     directory: /frontend
     schedule: { interval: weekly, day: monday }
