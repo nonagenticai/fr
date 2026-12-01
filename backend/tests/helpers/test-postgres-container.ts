@@ -27,7 +27,7 @@
 /** The VOLUME path postgres:18 declares (PGDATA lives below it). */
 export const POSTGRES_VOLUME_PATH = '/var/lib/postgresql';
 
-export const DEFAULT_TEST_POSTGRES_IMAGE = 'postgres:18';
+export const DEFAULT_TEST_POSTGRES_IMAGE = 'postgres:19';
 
 export interface PostgresRunOptions {
   name: string;

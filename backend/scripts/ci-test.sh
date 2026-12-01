@@ -18,7 +18,7 @@ cd "$(dirname "$0")/.."
 
 export CI=true
 export FR_TEST_REQUIRE_DB=1
-export TEST_POSTGRES_IMAGE="${TEST_POSTGRES_IMAGE:-postgres:18}"
+export TEST_POSTGRES_IMAGE="${TEST_POSTGRES_IMAGE:-postgres:19}"
 # Unroutable on purpose: CI never talks to a real Keycloak.
 export KEYCLOAK_URL=http://test-keycloak.invalid
 export KEYCLOAK_REALM=test-realm

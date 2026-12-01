@@ -45,13 +45,13 @@ describe('postgresRunArgs', () => {
     expect(argv[argv.length - 1]).toBe('postgres:18');
   });
 
-  test('image falls back to TEST_POSTGRES_IMAGE, then postgres:18', () => {
+  test('image falls back to TEST_POSTGRES_IMAGE, then postgres:19', () => {
     const prev = process.env.TEST_POSTGRES_IMAGE;
     try {
       process.env.TEST_POSTGRES_IMAGE = 'registry.example/library/postgres:18';
       expect(postgresRunArgs({ name: 'n', password: 'p' }).at(-1)).toBe('registry.example/library/postgres:18');
       delete process.env.TEST_POSTGRES_IMAGE;
-      expect(postgresRunArgs({ name: 'n', password: 'p' }).at(-1)).toBe('postgres:18');
+      expect(postgresRunArgs({ name: 'n', password: 'p' }).at(-1)).toBe('postgres:19');
     } finally {
       if (prev === undefined) delete process.env.TEST_POSTGRES_IMAGE;
       else process.env.TEST_POSTGRES_IMAGE = prev;
