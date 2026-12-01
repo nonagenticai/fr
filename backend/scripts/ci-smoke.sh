@@ -18,7 +18,7 @@ set -euo pipefail
 
 : "${IMAGE_REF:?IMAGE_REF must name the image to smoke}"
 REGISTRY="${REGISTRY:-docker.io}"
-PG_IMAGE="${PG_IMAGE:-${REGISTRY}/library/postgres:18}"
+PG_IMAGE="${PG_IMAGE:-${REGISTRY}/library/postgres:19}"
 REDIS_IMAGE="${REDIS_IMAGE:-${REGISTRY}/library/redis:7-alpine}"
 REDIS_PORT="${REDIS_PORT:-63799}"
 BACKEND_PORT="${BACKEND_PORT:-8888}"
