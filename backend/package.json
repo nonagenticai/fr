@@ -50,10 +50,10 @@
     "cron-parser": "5.10.7",
     "drizzle-orm": "^0.45.4",
     "fast-xml-parser": "5.12.1",
-    "jose": "^6.2.19",
+    "jose": "^6.3.1",
     "jsonpath-plus": "11.3.0",
-    "nodemailer": "^10.6.3",
-    "postgres": "^4.2.0",
+    "nodemailer": "^10.6.6",
+    "postgres": "^4.3.0",
     "zod": "^4.6.6"
   }
 }
