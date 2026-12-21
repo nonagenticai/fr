@@ -42,9 +42,9 @@
   },
   "dependencies": {
     "@opentelemetry/api": "^1.10.0",
-    "@opentelemetry/exporter-trace-otlp-http": "^0.302.0",
-    "@opentelemetry/resources": "^3.1.2",
-    "@opentelemetry/sdk-node": "^0.302.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.303.0",
+    "@opentelemetry/resources": "^3.2.0",
+    "@opentelemetry/sdk-node": "^0.303.0",
     "@opentelemetry/semantic-conventions": "^1.45.0",
     "bcrypt": "^6.0.0",
     "cron-parser": "5.10.7",
@@ -52,7 +52,7 @@
     "fast-xml-parser": "5.12.1",
     "jose": "^6.3.1",
     "jsonpath-plus": "11.3.0",
-    "nodemailer": "^10.6.6",
+    "nodemailer": "^10.6.7",
     "postgres": "^4.3.0",
     "zod": "^4.6.6"
   }
