@@ -28,6 +28,12 @@ updates:
       frontend:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    ignore:
+      # TypeScript 7 breaks SvelteKit / svelte-check: the .svelte modules are no longer
+      # resolved (TS2307 on every .svelte import). Keep TS 6 until SvelteKit supports
+      # TS 7 (see #44, closed).
+      - dependency-name: typescript
+        versions: [">=7"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly, day: monday }
